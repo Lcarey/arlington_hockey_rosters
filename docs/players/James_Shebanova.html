@@ -1,178 +1,84 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>James Shebanova - Arlington Hockey Club</title>
-    <style>
-    body {
-        font-family: Arial, sans-serif;
-        max-width: 1200px;
-        margin: 0 auto;
-        padding: 20px;
-        background-color: #f5f5f5;
-    }
-    
-    .header {
-        background-color: #1e3a8a;
-        color: white;
-        padding: 20px;
-        border-radius: 8px;
-        margin-bottom: 20px;
-        text-align: center;
-    }
-    
-    .container {
-        background-color: white;
-        padding: 20px;
-        border-radius: 8px;
-        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-    }
-    
-    .player-grid {
-        line-height: 1.8;
-    }
-    
-    .player-link {
-        color: #0066cc;
-        text-decoration: underline;
-        margin-right: 15px;
-        font-weight: normal;
-        background: none;
-        border: none;
-        padding: 0;
-    }
-    
-    .player-link:hover {
-        color: #004499;
-    }
-    
-    .team-link {
-        background-color: #e8f5e8;
-        padding: 12px;
-        border-radius: 4px;
-        text-decoration: none;
-        color: #2e7d32;
-        border: 1px solid #c8e6c9;
-        transition: background-color 0.2s;
-        display: block;
-    }
-    
-    .team-link:hover {
-        background-color: #c8e6c9;
-    }
-    
-    .team-link .team-name {
-        font-weight: bold;
-        font-size: 1.1em;
-        margin-bottom: 4px;
-    }
-    
-    .team-link .team-season {
-        font-size: 0.9em;
-        color: #4a4a4a;
-    }
-    
-    .section-header {
-        background-color: #f8f9fa;
-        padding: 15px;
-        border-radius: 6px;
-        border-left: 4px solid #1e3a8a;
-        margin: 30px 0 15px 0;
-    }
-    
-    .section-header h3 {
-        margin: 0;
-        color: #1e3a8a;
-    }
-    
-    .team-card {
-        background-color: #f8f9fa;
-        border: 1px solid #dee2e6;
-        border-radius: 8px;
-        margin: 15px 0;
-        padding: 15px;
-    }
-    
-    .team-header {
-        background-color: #17a2b8;
-        color: white;
-        padding: 10px;
-        border-radius: 4px;
-        margin-bottom: 10px;
-    }
-    
-    .teammates {
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-        gap: 5px;
-        margin-top: 10px;
-    }
-    
-    .teammate {
-        background-color: #e9ecef;
-        padding: 5px 8px;
-        border-radius: 3px;
-        font-size: 0.9em;
-    }
-    
-    .back-link {
-        display: inline-block;
-        background-color: #6c757d;
-        color: white;
-        padding: 8px 16px;
-        text-decoration: none;
-        border-radius: 4px;
-        margin-bottom: 20px;
-    }
-    
-    .back-link:hover {
-        background-color: #5a6268;
-    }
-    
-    .stats {
-        background-color: #fff3cd;
-        border: 1px solid #ffeaa7;
-        border-radius: 4px;
-        padding: 10px;
-        margin-bottom: 20px;
-    }
-    </style>
-</head>
-<body>
-    <div class="header">
-        <h1>🏒 James Shebanova</h1>
-        <h2>Player Profile</h2>
-    </div>
-    
-    <div class="container">
-        <a href="../index.html" class="back-link">← Back to Player Directory</a>
-        
-        <div class="stats">
-            <strong>📊 Teams Played: 2 | Total Unique Teammates: 25</strong>
-        </div>
-        
-        <h3>Team History</h3>
+<!DOCTYPE html><html lang="en"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="description" content="Arlington Hockey Club rosters and player directory"><link rel="icon" type="image/svg+xml" href="../favicon.svg"><title>James Shebanova — Arlington Hockey Club</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"><script>
+try {
+  var t = localStorage.getItem('ahc-theme');
+  if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+} catch (e) {}
+</script><style>:root{color-scheme:light dark;--font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;--radius-sm: 6px;--radius-md: 10px;--radius-lg: 14px;--space-1: .25rem;--space-2: .5rem;--space-3: .75rem;--space-4: 1rem;--space-5: 1.25rem;--space-6: 1.5rem;--space-8: 2rem;--space-10: 2.5rem;--space-12: 3rem;--bg: #f0f4f8;--surface: #ffffff;--surface-2: #f8fafc;--border: #e2e8f0;--text: #0f172a;--muted: #64748b;--accent: #1d4ed8;--accent-strong: #1e3a8a;--accent-fg: #ffffff;--success: #15803d;--warning-bg: #fffbeb;--warning-border: #fcd34d;--age-default: #475569;--age-u8: #7c3aed;--age-u9: #6d28d9;--age-u10: #2563eb;--age-u12: #0891b2;--age-u14: #0d9488;--age-u16: #ca8a04;--age-u18: #c2410c;--age-mite: #9333ea;--age-squirt: #2563eb;--age-peewee: #0ea5e9;--age-bantam: #059669;--age-midget: #d97706;--shadow: 0 1px 3px rgb(15 23 42 / .08), 0 4px 12px rgb(15 23 42 / .06)}:root[data-theme=dark]{color-scheme:dark;--bg: #0f172a;--surface: #1e293b;--surface-2: #334155;--border: #334155;--text: #f1f5f9;--muted: #94a3b8;--accent: #3b82f6;--accent-strong: #60a5fa;--accent-fg: #0f172a;--success: #4ade80;--warning-bg: #422006;--warning-border: #b45309;--shadow: 0 1px 3px rgb(0 0 0 / .35), 0 4px 16px rgb(0 0 0 / .25)}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg: #0f172a;--surface: #1e293b;--surface-2: #334155;--border: #334155;--text: #f1f5f9;--muted: #94a3b8;--accent: #3b82f6;--accent-strong: #60a5fa;--accent-fg: #0f172a;--success: #4ade80;--warning-bg: #422006;--warning-border: #b45309;--shadow: 0 1px 3px rgb(0 0 0 / .35), 0 4px 16px rgb(0 0 0 / .25)}}*,*:before,*:after{box-sizing:border-box}html{font-size:16px;-webkit-font-smoothing:antialiased}body{margin:0;min-height:100vh;font-family:var(--font-sans);background:var(--bg);color:var(--text);line-height:1.55}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}.container{width:100%;max-width:72rem;margin-inline:auto;padding-inline:var(--space-4);padding-block:var(--space-6)}.surface{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);box-shadow:var(--shadow)}.muted{color:var(--muted);font-size:.875rem}h1,h2,h3{line-height:1.25;margin:0 0 var(--space-3);font-weight:700}h1{font-size:clamp(1.75rem,4vw,2.25rem)}h2{font-size:1.25rem;font-weight:600;color:var(--muted)}h3{font-size:1.05rem;font-weight:600;color:var(--text)}.btn{display:inline-flex;align-items:center;gap:var(--space-2);padding:var(--space-2) var(--space-4);border-radius:var(--radius-sm);font-size:.875rem;font-weight:600;border:1px solid var(--border);background:var(--surface-2);color:var(--text);cursor:pointer;text-decoration:none}.btn:hover{background:var(--border);text-decoration:none}.btn-primary{background:var(--accent-strong);color:var(--accent-fg);border-color:var(--accent-strong)}.btn-primary:hover{filter:brightness(1.08);background:var(--accent-strong)}.age-chip{--chip: var(--age-default)}
+</style></head> <body> <header style="background: linear-gradient(135deg, var(--accent-strong) 0%, var(--accent) 100%); color: var(--accent-fg); padding: var(--space-4) 0; margin-bottom: 0;"> <div class="container" style="padding-block: 0;"> <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4);"> <a href="../index.html" style="color: inherit; font-weight: 700; font-size: 1.125rem; text-decoration: none;">
+Arlington Hockey Club
+</a> <nav style="display: flex; align-items: center; gap: var(--space-3);"> <a href="../index.html" style="color: inherit; opacity: 0.95; font-weight: 500;">Directory</a> <button type="button" class="theme-toggle btn" aria-label="Toggle color theme" style="border-color: rgba(255,255,255,0.35); background: rgba(255,255,255,0.15); color: inherit;" data-theme-toggle> <span class="theme-toggle__icon" data-icon-light aria-hidden="true">☀</span> <span class="theme-toggle__icon" data-icon-dark aria-hidden="true" hidden>☽</span> <span data-theme-label style="font-size: 0.8rem;">Theme</span> </button> <script type="module">const c="ahc-theme";function i(){return window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches}function l(){const t=localStorage.getItem(c);return t==="light"||t==="dark"?t:i()?"dark":"light"}function n(t){document.documentElement.setAttribute("data-theme",t);const e=document.querySelector("[data-theme-toggle]"),o=e?.querySelector("[data-icon-light]"),r=e?.querySelector("[data-icon-dark]"),a=e?.querySelector("[data-theme-label]");o&&r&&(o.toggleAttribute("hidden",t==="light"),r.toggleAttribute("hidden",t==="dark")),a&&(a.textContent=t==="dark"?"Light mode":"Dark mode")}function d(){n(l()),document.querySelector("[data-theme-toggle]")?.addEventListener("click",()=>{const e=document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark";localStorage.setItem(c,e),n(e)})}d();document.addEventListener("astro:page-load",d);</script> </nav> </div> </div> </header>  <div class="container"> <div class="surface" style="padding: var(--space-6); margin-bottom: var(--space-6);"> <a href="../index.html" class="btn" style="margin-bottom: var(--space-4);">← Directory</a> <div style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-5);"> <div class="avatar" style="width: 4rem; height: 4rem; font-size: 1.35rem; background: hsl(111 55% 42%); color: #fff; border-radius: var(--radius-md); display: inline-flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0; box-shadow: var(--shadow);" aria-hidden="true"> JS </div> <div> <h1 style="margin-bottom: var(--space-2);">James Shebanova</h1> <p class="muted" style="margin: 0;">Player profile & career teammates</p> </div> </div> </div> <div class="stat-strip surface" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: var(--space-4); padding: var(--space-5); margin-bottom: var(--space-6);"> <div> <div class="muted" style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em;"> Seasons </div> <div style="font-size: 1.5rem; font-weight: 700; color: var(--accent-strong);">3</div> </div><div> <div class="muted" style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em;"> Teams </div> <div style="font-size: 1.5rem; font-weight: 700; color: var(--accent-strong);">3</div> </div><div> <div class="muted" style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em;"> Unique teammates </div> <div style="font-size: 1.5rem; font-weight: 700; color: var(--accent-strong);">27</div> </div><div> <div class="muted" style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em;"> Longest streak w/ one teammate </div> <div style="font-size: 1.5rem; font-weight: 700; color: var(--accent-strong);">3</div> </div> </div> <section class="surface" style="padding: var(--space-5); margin-bottom: var(--space-6);"> <h3 style="margin-bottom: var(--space-4);">Career timeline</h3> <div style="display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: stretch;" role="list"> <a role="listitem" href="../teams/49487_2024_2025.html" style="display: inline-flex; flex-direction: column; gap: 2px; padding: var(--space-3) var(--space-4); border-radius: var(--radius-md); border: 1px solid var(--border); background: var(--surface-2); text-decoration: none; color: var(--text); min-width: 8rem; border-left: 4px solid var(--age-squirt);"> <span class="muted" style="font-size: 0.75rem;"> 2024/2025  · Squirt </span> <span style="font-weight: 600;">Squirt  A2 (4)</span> </a><a role="listitem" href="../teams/114936_2025_2026.html" style="display: inline-flex; flex-direction: column; gap: 2px; padding: var(--space-3) var(--space-4); border-radius: var(--radius-md); border: 1px solid var(--border); background: var(--surface-2); text-decoration: none; color: var(--text); min-width: 8rem; border-left: 4px solid var(--age-peewee);"> <span class="muted" style="font-size: 0.75rem;"> 2025/2026  · PeeWee </span> <span style="font-weight: 600;">PeeWee A (3)</span> </a><a role="listitem" href="../teams/226131_2026_2027.html" style="display: inline-flex; flex-direction: column; gap: 2px; padding: var(--space-3) var(--space-4); border-radius: var(--radius-md); border: 1px solid var(--border); background: var(--surface-2); text-decoration: none; color: var(--text); min-width: 8rem; border-left: 4px solid var(--age-peewee);"> <span class="muted" style="font-size: 0.75rem;"> 2026/2027  · PeeWee </span> <span style="font-weight: 600;">PeeWee AA (2)</span> </a> </div> </section> <section class="surface" style="padding: var(--space-5); margin-bottom: var(--space-6);"><h3 style="margin-bottom: var(--space-3);">Most seasons together</h3><ol style="margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: var(--space-2);"><li><a href="Alexander_Jacildo.html" style="font-weight: 600;">Alexander Jacildo</a><span class="muted"> 
+— 3 seasons</span></li><li><a href="Brendan_Delongchamp.html" style="font-weight: 600;">Brendan Delongchamp</a><span class="muted"> 
+— 3 seasons</span></li><li><a href="Christian_Anzalone.html" style="font-weight: 600;">Christian Anzalone</a><span class="muted"> 
+— 3 seasons</span></li><li><a href="David_Bennett.html" style="font-weight: 600;">David Bennett</a><span class="muted"> 
+— 3 seasons</span></li><li><a href="DECLAN_OMAHONY.html" style="font-weight: 600;">DECLAN O&#39;MAHONY</a><span class="muted"> 
+— 2 seasons</span></li></ol></section> <section class="surface" style="padding: var(--space-5); margin-bottom: var(--space-6);"> <h3 style="margin-bottom: var(--space-3);">Played with before</h3> <p class="muted" style="margin-bottom: var(--space-4);">
+Every teammate from any Arlington roster in this dataset, with seasons and teams you shared.
+</p> <label class="muted" for="pw-main-filter" style="display: block; margin-bottom: var(--space-2); font-size: 0.875rem;">
+Filter by name
+</label> <input id="pw-main-filter" type="search" placeholder="Type a name…" data-played-with-filter="pw-main" style="width: 100%; max-width: 20rem; padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); border: 1px solid var(--border); margin-bottom: var(--space-4); font: inherit; background: var(--surface); color: var(--text);"> <div style="overflow-x: auto;"> <table id="pw-main" style="width: 100%; border-collapse: collapse; font-size: 0.9rem;" data-played-with-table="pw-main"> <thead> <tr style="text-align: left; border-bottom: 2px solid var(--border);"> <th style="padding: var(--space-2);">Teammate</th> <th style="padding: var(--space-2);">Seasons together</th> <th style="padding: var(--space-2);">Teams</th> </tr> </thead> <tbody> <tr data-row-search="alexander jacildo" style="border-bottom: 1px solid var(--border);"> <td style="padding: var(--space-2); vertical-align: top;"> <a href="Alexander_Jacildo.html">Alexander Jacildo</a> </td> <td style="padding: var(--space-2); vertical-align: top;">3</td> <td style="padding: var(--space-2); vertical-align: top;"> <span>  <a href="../teams/49487_2024_2025.html" class="muted" style="white-space: nowrap;"> Squirt  A2 (4) (2024/2025)
+</a> </span><span> <span class="muted"> · </span> <a href="../teams/114936_2025_2026.html" class="muted" style="white-space: nowrap;"> PeeWee A (3) (2025/2026)
+</a> </span><span> <span class="muted"> · </span> <a href="../teams/226131_2026_2027.html" class="muted" style="white-space: nowrap;"> PeeWee AA (2) (2026/2027)
+</a> </span> </td> </tr><tr data-row-search="brendan delongchamp" style="border-bottom: 1px solid var(--border);"> <td style="padding: var(--space-2); vertical-align: top;"> <a href="Brendan_Delongchamp.html">Brendan Delongchamp</a> </td> <td style="padding: var(--space-2); vertical-align: top;">3</td> <td style="padding: var(--space-2); vertical-align: top;"> <span>  <a href="../teams/49487_2024_2025.html" class="muted" style="white-space: nowrap;"> Squirt  A2 (4) (2024/2025)
+</a> </span><span> <span class="muted"> · </span> <a href="../teams/114936_2025_2026.html" class="muted" style="white-space: nowrap;"> PeeWee A (3) (2025/2026)
+</a> </span><span> <span class="muted"> · </span> <a href="../teams/226131_2026_2027.html" class="muted" style="white-space: nowrap;"> PeeWee AA (2) (2026/2027)
+</a> </span> </td> </tr><tr data-row-search="christian anzalone" style="border-bottom: 1px solid var(--border);"> <td style="padding: var(--space-2); vertical-align: top;"> <a href="Christian_Anzalone.html">Christian Anzalone</a> </td> <td style="padding: var(--space-2); vertical-align: top;">3</td> <td style="padding: var(--space-2); vertical-align: top;"> <span>  <a href="../teams/49487_2024_2025.html" class="muted" style="white-space: nowrap;"> Squirt  A2 (4) (2024/2025)
+</a> </span><span> <span class="muted"> · </span> <a href="../teams/114936_2025_2026.html" class="muted" style="white-space: nowrap;"> PeeWee A (3) (2025/2026)
+</a> </span><span> <span class="muted"> · </span> <a href="../teams/226131_2026_2027.html" class="muted" style="white-space: nowrap;"> PeeWee AA (2) (2026/2027)
+</a> </span> </td> </tr><tr data-row-search="david bennett" style="border-bottom: 1px solid var(--border);"> <td style="padding: var(--space-2); vertical-align: top;"> <a href="David_Bennett.html">David Bennett</a> </td> <td style="padding: var(--space-2); vertical-align: top;">3</td> <td style="padding: var(--space-2); vertical-align: top;"> <span>  <a href="../teams/49487_2024_2025.html" class="muted" style="white-space: nowrap;"> Squirt  A2 (4) (2024/2025)
+</a> </span><span> <span class="muted"> · </span> <a href="../teams/114936_2025_2026.html" class="muted" style="white-space: nowrap;"> PeeWee A (3) (2025/2026)
+</a> </span><span> <span class="muted"> · </span> <a href="../teams/226131_2026_2027.html" class="muted" style="white-space: nowrap;"> PeeWee AA (2) (2026/2027)
+</a> </span> </td> </tr><tr data-row-search="declan o'mahony" style="border-bottom: 1px solid var(--border);"> <td style="padding: var(--space-2); vertical-align: top;"> <a href="DECLAN_OMAHONY.html">DECLAN O&#39;MAHONY</a> </td> <td style="padding: var(--space-2); vertical-align: top;">2</td> <td style="padding: var(--space-2); vertical-align: top;"> <span>  <a href="../teams/49487_2024_2025.html" class="muted" style="white-space: nowrap;"> Squirt  A2 (4) (2024/2025)
+</a> </span><span> <span class="muted"> · </span> <a href="../teams/114936_2025_2026.html" class="muted" style="white-space: nowrap;"> PeeWee A (3) (2025/2026)
+</a> </span> </td> </tr><tr data-row-search="ethan lin" style="border-bottom: 1px solid var(--border);"> <td style="padding: var(--space-2); vertical-align: top;"> <a href="Ethan_Lin.html">Ethan Lin</a> </td> <td style="padding: var(--space-2); vertical-align: top;">2</td> <td style="padding: var(--space-2); vertical-align: top;"> <span>  <a href="../teams/49487_2024_2025.html" class="muted" style="white-space: nowrap;"> Squirt  A2 (4) (2024/2025)
+</a> </span><span> <span class="muted"> · </span> <a href="../teams/226131_2026_2027.html" class="muted" style="white-space: nowrap;"> PeeWee AA (2) (2026/2027)
+</a> </span> </td> </tr><tr data-row-search="matthew herlant" style="border-bottom: 1px solid var(--border);"> <td style="padding: var(--space-2); vertical-align: top;"> <a href="Matthew_Herlant.html">Matthew Herlant</a> </td> <td style="padding: var(--space-2); vertical-align: top;">2</td> <td style="padding: var(--space-2); vertical-align: top;"> <span>  <a href="../teams/49487_2024_2025.html" class="muted" style="white-space: nowrap;"> Squirt  A2 (4) (2024/2025)
+</a> </span><span> <span class="muted"> · </span> <a href="../teams/226131_2026_2027.html" class="muted" style="white-space: nowrap;"> PeeWee AA (2) (2026/2027)
+</a> </span> </td> </tr><tr data-row-search="neil canniff" style="border-bottom: 1px solid var(--border);"> <td style="padding: var(--space-2); vertical-align: top;"> <a href="Neil_Canniff.html">Neil Canniff</a> </td> <td style="padding: var(--space-2); vertical-align: top;">2</td> <td style="padding: var(--space-2); vertical-align: top;"> <span>  <a href="../teams/49487_2024_2025.html" class="muted" style="white-space: nowrap;"> Squirt  A2 (4) (2024/2025)
+</a> </span><span> <span class="muted"> · </span> <a href="../teams/226131_2026_2027.html" class="muted" style="white-space: nowrap;"> PeeWee AA (2) (2026/2027)
+</a> </span> </td> </tr><tr data-row-search="owen goettel" style="border-bottom: 1px solid var(--border);"> <td style="padding: var(--space-2); vertical-align: top;"> <a href="Owen_Goettel.html">Owen Goettel</a> </td> <td style="padding: var(--space-2); vertical-align: top;">2</td> <td style="padding: var(--space-2); vertical-align: top;"> <span>  <a href="../teams/49487_2024_2025.html" class="muted" style="white-space: nowrap;"> Squirt  A2 (4) (2024/2025)
+</a> </span><span> <span class="muted"> · </span> <a href="../teams/226131_2026_2027.html" class="muted" style="white-space: nowrap;"> PeeWee AA (2) (2026/2027)
+</a> </span> </td> </tr><tr data-row-search="patrick delongchamp" style="border-bottom: 1px solid var(--border);"> <td style="padding: var(--space-2); vertical-align: top;"> <a href="Patrick_Delongchamp.html">Patrick Delongchamp</a> </td> <td style="padding: var(--space-2); vertical-align: top;">2</td> <td style="padding: var(--space-2); vertical-align: top;"> <span>  <a href="../teams/49487_2024_2025.html" class="muted" style="white-space: nowrap;"> Squirt  A2 (4) (2024/2025)
+</a> </span><span> <span class="muted"> · </span> <a href="../teams/226131_2026_2027.html" class="muted" style="white-space: nowrap;"> PeeWee AA (2) (2026/2027)
+</a> </span> </td> </tr><tr data-row-search="silas sinks" style="border-bottom: 1px solid var(--border);"> <td style="padding: var(--space-2); vertical-align: top;"> <a href="Silas_Sinks.html">Silas Sinks</a> </td> <td style="padding: var(--space-2); vertical-align: top;">2</td> <td style="padding: var(--space-2); vertical-align: top;"> <span>  <a href="../teams/49487_2024_2025.html" class="muted" style="white-space: nowrap;"> Squirt  A2 (4) (2024/2025)
+</a> </span><span> <span class="muted"> · </span> <a href="../teams/226131_2026_2027.html" class="muted" style="white-space: nowrap;"> PeeWee AA (2) (2026/2027)
+</a> </span> </td> </tr><tr data-row-search="thomas flynn" style="border-bottom: 1px solid var(--border);"> <td style="padding: var(--space-2); vertical-align: top;"> <a href="Thomas_Flynn.html">Thomas Flynn</a> </td> <td style="padding: var(--space-2); vertical-align: top;">2</td> <td style="padding: var(--space-2); vertical-align: top;"> <span>  <a href="../teams/49487_2024_2025.html" class="muted" style="white-space: nowrap;"> Squirt  A2 (4) (2024/2025)
+</a> </span><span> <span class="muted"> · </span> <a href="../teams/226131_2026_2027.html" class="muted" style="white-space: nowrap;"> PeeWee AA (2) (2026/2027)
+</a> </span> </td> </tr><tr data-row-search="adam roussel" style="border-bottom: 1px solid var(--border);"> <td style="padding: var(--space-2); vertical-align: top;"> <a href="Adam_Roussel.html">Adam Roussel</a> </td> <td style="padding: var(--space-2); vertical-align: top;">1</td> <td style="padding: var(--space-2); vertical-align: top;"> <span>  <a href="../teams/114936_2025_2026.html" class="muted" style="white-space: nowrap;"> PeeWee A (3) (2025/2026)
+</a> </span> </td> </tr><tr data-row-search="anthony degnan" style="border-bottom: 1px solid var(--border);"> <td style="padding: var(--space-2); vertical-align: top;"> <a href="Anthony_Degnan.html">Anthony Degnan</a> </td> <td style="padding: var(--space-2); vertical-align: top;">1</td> <td style="padding: var(--space-2); vertical-align: top;"> <span>  <a href="../teams/226131_2026_2027.html" class="muted" style="white-space: nowrap;"> PeeWee AA (2) (2026/2027)
+</a> </span> </td> </tr><tr data-row-search="colette rigollet" style="border-bottom: 1px solid var(--border);"> <td style="padding: var(--space-2); vertical-align: top;"> <a href="Colette_Rigollet.html">Colette Rigollet</a> </td> <td style="padding: var(--space-2); vertical-align: top;">1</td> <td style="padding: var(--space-2); vertical-align: top;"> <span>  <a href="../teams/49487_2024_2025.html" class="muted" style="white-space: nowrap;"> Squirt  A2 (4) (2024/2025)
+</a> </span> </td> </tr><tr data-row-search="colin wenz" style="border-bottom: 1px solid var(--border);"> <td style="padding: var(--space-2); vertical-align: top;"> <a href="Colin_Wenz.html">Colin Wenz</a> </td> <td style="padding: var(--space-2); vertical-align: top;">1</td> <td style="padding: var(--space-2); vertical-align: top;"> <span>  <a href="../teams/226131_2026_2027.html" class="muted" style="white-space: nowrap;"> PeeWee AA (2) (2026/2027)
+</a> </span> </td> </tr><tr data-row-search="domitille moyrand" style="border-bottom: 1px solid var(--border);"> <td style="padding: var(--space-2); vertical-align: top;"> <a href="Domitille_Moyrand.html">Domitille Moyrand</a> </td> <td style="padding: var(--space-2); vertical-align: top;">1</td> <td style="padding: var(--space-2); vertical-align: top;"> <span>  <a href="../teams/226131_2026_2027.html" class="muted" style="white-space: nowrap;"> PeeWee AA (2) (2026/2027)
+</a> </span> </td> </tr><tr data-row-search="finley brother" style="border-bottom: 1px solid var(--border);"> <td style="padding: var(--space-2); vertical-align: top;"> <a href="Finley_Brother.html">Finley Brother</a> </td> <td style="padding: var(--space-2); vertical-align: top;">1</td> <td style="padding: var(--space-2); vertical-align: top;"> <span>  <a href="../teams/49487_2024_2025.html" class="muted" style="white-space: nowrap;"> Squirt  A2 (4) (2024/2025)
+</a> </span> </td> </tr><tr data-row-search="gabriel fink" style="border-bottom: 1px solid var(--border);"> <td style="padding: var(--space-2); vertical-align: top;"> <a href="Gabriel_Fink.html">Gabriel Fink</a> </td> <td style="padding: var(--space-2); vertical-align: top;">1</td> <td style="padding: var(--space-2); vertical-align: top;"> <span>  <a href="../teams/114936_2025_2026.html" class="muted" style="white-space: nowrap;"> PeeWee A (3) (2025/2026)
+</a> </span> </td> </tr><tr data-row-search="george ahmad" style="border-bottom: 1px solid var(--border);"> <td style="padding: var(--space-2); vertical-align: top;"> <a href="George_Ahmad.html">George Ahmad</a> </td> <td style="padding: var(--space-2); vertical-align: top;">1</td> <td style="padding: var(--space-2); vertical-align: top;"> <span>  <a href="../teams/114936_2025_2026.html" class="muted" style="white-space: nowrap;"> PeeWee A (3) (2025/2026)
+</a> </span> </td> </tr><tr data-row-search="nien chow" style="border-bottom: 1px solid var(--border);"> <td style="padding: var(--space-2); vertical-align: top;"> <a href="Nien_Chow.html">Nien Chow</a> </td> <td style="padding: var(--space-2); vertical-align: top;">1</td> <td style="padding: var(--space-2); vertical-align: top;"> <span>  <a href="../teams/114936_2025_2026.html" class="muted" style="white-space: nowrap;"> PeeWee A (3) (2025/2026)
+</a> </span> </td> </tr><tr data-row-search="peregrin kissler" style="border-bottom: 1px solid var(--border);"> <td style="padding: var(--space-2); vertical-align: top;"> <a href="Peregrin_Kissler.html">Peregrin Kissler</a> </td> <td style="padding: var(--space-2); vertical-align: top;">1</td> <td style="padding: var(--space-2); vertical-align: top;"> <span>  <a href="../teams/114936_2025_2026.html" class="muted" style="white-space: nowrap;"> PeeWee A (3) (2025/2026)
+</a> </span> </td> </tr><tr data-row-search="philip fernekees" style="border-bottom: 1px solid var(--border);"> <td style="padding: var(--space-2); vertical-align: top;"> <a href="Philip_Fernekees.html">Philip Fernekees</a> </td> <td style="padding: var(--space-2); vertical-align: top;">1</td> <td style="padding: var(--space-2); vertical-align: top;"> <span>  <a href="../teams/114936_2025_2026.html" class="muted" style="white-space: nowrap;"> PeeWee A (3) (2025/2026)
+</a> </span> </td> </tr><tr data-row-search="rivaan ravindran" style="border-bottom: 1px solid var(--border);"> <td style="padding: var(--space-2); vertical-align: top;"> <a href="Rivaan_Ravindran.html">Rivaan Ravindran</a> </td> <td style="padding: var(--space-2); vertical-align: top;">1</td> <td style="padding: var(--space-2); vertical-align: top;"> <span>  <a href="../teams/114936_2025_2026.html" class="muted" style="white-space: nowrap;"> PeeWee A (3) (2025/2026)
+</a> </span> </td> </tr><tr data-row-search="theodore hurley" style="border-bottom: 1px solid var(--border);"> <td style="padding: var(--space-2); vertical-align: top;"> <a href="Theodore_Hurley.html">Theodore Hurley</a> </td> <td style="padding: var(--space-2); vertical-align: top;">1</td> <td style="padding: var(--space-2); vertical-align: top;"> <span>  <a href="../teams/114936_2025_2026.html" class="muted" style="white-space: nowrap;"> PeeWee A (3) (2025/2026)
+</a> </span> </td> </tr><tr data-row-search="timothee chaulet" style="border-bottom: 1px solid var(--border);"> <td style="padding: var(--space-2); vertical-align: top;"> <a href="Timothee_Chaulet.html">Timothee Chaulet</a> </td> <td style="padding: var(--space-2); vertical-align: top;">1</td> <td style="padding: var(--space-2); vertical-align: top;"> <span>  <a href="../teams/226131_2026_2027.html" class="muted" style="white-space: nowrap;"> PeeWee AA (2) (2026/2027)
+</a> </span> </td> </tr><tr data-row-search="yuming liu" style="border-bottom: 1px solid var(--border);"> <td style="padding: var(--space-2); vertical-align: top;"> <a href="Yuming_Liu.html">Yuming Liu</a> </td> <td style="padding: var(--space-2); vertical-align: top;">1</td> <td style="padding: var(--space-2); vertical-align: top;"> <span>  <a href="../teams/114936_2025_2026.html" class="muted" style="white-space: nowrap;"> PeeWee A (3) (2025/2026)
+</a> </span> </td> </tr> </tbody> </table> </div> </section> <script>(function(){const tableId = "pw-main";
 
-        <div class="team-card">
-            <div class="team-header">
-                <strong>Team #1: PeeWee A (3)</strong>
-                <br>
-                <small>Season: 2025/2026 | Team ID: 114936</small>
-            </div>
-            <p><strong>Teammates (14):</strong></p>
-            <div class="teammates"><div class="teammate"><a href="../players/Adam_Roussel.html" class="player-link">Adam Roussel</a></div><div class="teammate"><a href="../players/Alexander_Jacildo.html" class="player-link">Alexander Jacildo</a></div><div class="teammate"><a href="../players/Brendan_Delongchamp.html" class="player-link">Brendan Delongchamp</a></div><div class="teammate"><a href="../players/Christian_Anzalone.html" class="player-link">Christian Anzalone</a></div><div class="teammate"><a href="../players/DECLAN_OMAHONY.html" class="player-link">DECLAN O&#x27;MAHONY</a></div><div class="teammate"><a href="../players/David_Bennett.html" class="player-link">David Bennett</a></div><div class="teammate"><a href="../players/Gabriel_Fink.html" class="player-link">Gabriel Fink</a></div><div class="teammate"><a href="../players/George_Ahmad.html" class="player-link">George Ahmad</a></div><div class="teammate"><a href="../players/Nien_Chow.html" class="player-link">Nien Chow</a></div><div class="teammate"><a href="../players/Peregrin_Kissler.html" class="player-link">Peregrin Kissler</a></div><div class="teammate"><a href="../players/Philip_Fernekees.html" class="player-link">Philip Fernekees</a></div><div class="teammate"><a href="../players/Rivaan_Ravindran.html" class="player-link">Rivaan Ravindran</a></div><div class="teammate"><a href="../players/Theodore_Hurley.html" class="player-link">Theodore Hurley</a></div><div class="teammate"><a href="../players/Yuming_Liu.html" class="player-link">Yuming Liu</a></div></div>
-        </div>
-
-        <div class="team-card">
-            <div class="team-header">
-                <strong>Team #2: PeeWee AA (2)</strong>
-                <br>
-                <small>Season: 2026/2027 | Team ID: 226131</small>
-            </div>
-            <p><strong>Teammates (15):</strong></p>
-            <div class="teammates"><div class="teammate"><a href="../players/Alexander_Jacildo.html" class="player-link">Alexander Jacildo</a></div><div class="teammate"><a href="../players/Anthony_Degnan.html" class="player-link">Anthony Degnan</a></div><div class="teammate"><a href="../players/Brendan_Delongchamp.html" class="player-link">Brendan Delongchamp</a></div><div class="teammate"><a href="../players/Christian_Anzalone.html" class="player-link">Christian Anzalone</a></div><div class="teammate"><a href="../players/Colin_Wenz.html" class="player-link">Colin Wenz</a></div><div class="teammate"><a href="../players/David_Bennett.html" class="player-link">David Bennett</a></div><div class="teammate"><a href="../players/Domitille_Moyrand.html" class="player-link">Domitille Moyrand</a></div><div class="teammate"><a href="../players/Ethan_Lin.html" class="player-link">Ethan Lin</a></div><div class="teammate"><a href="../players/Matthew_Herlant.html" class="player-link">Matthew Herlant</a></div><div class="teammate"><a href="../players/Neil_Canniff.html" class="player-link">Neil Canniff</a></div><div class="teammate"><a href="../players/Owen_Goettel.html" class="player-link">Owen Goettel</a></div><div class="teammate"><a href="../players/Patrick_Delongchamp.html" class="player-link">Patrick Delongchamp</a></div><div class="teammate"><a href="../players/Silas_Sinks.html" class="player-link">Silas Sinks</a></div><div class="teammate"><a href="../players/Thomas_Flynn.html" class="player-link">Thomas Flynn</a></div><div class="teammate"><a href="../players/Timothee_Chaulet.html" class="player-link">Timothee Chaulet</a></div></div>
-        </div>
-    </div>
-</body>
-</html>
+	(function () {
+		var input = document.querySelector('[data-played-with-filter="' + tableId + '"]');
+		var table = document.querySelector('[data-played-with-table="' + tableId + '"]');
+		if (!input || !table) return;
+		var rows = table.querySelectorAll('tbody tr[data-row-search]');
+		function filter() {
+			var q = input.value.trim().toLowerCase();
+			for (var i = 0; i < rows.length; i++) {
+				var row = rows[i];
+				var hay = row.getAttribute('data-row-search') || '';
+				row.style.display = !q || hay.indexOf(q) !== -1 ? '' : 'none';
+			}
+		}
+		input.addEventListener('input', filter);
+	})();
+})();</script> <h3 style="margin-bottom: var(--space-4);">By team</h3> <div class="surface" style="padding: var(--space-5); margin-bottom: var(--space-4);"> <div style="padding: var(--space-3); border-radius: var(--radius-md); margin-bottom: var(--space-3); background: var(--surface-2); border-left: 4px solid var(--age-squirt);"> <strong>
+Team #1: Squirt  A2 (4) </strong> <br> <small class="muted">
+Season: 2024/2025 · Team ID: 49487 ·  <a href="../teams/49487_2024_2025.html">Open team page</a> </small> </div> <p style="margin-bottom: var(--space-2);"> <strong>Teammates (14):</strong> </p> <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); gap: var(--space-2);"> <div style="background: var(--surface-2); padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); font-size: 0.875rem;"> <a href="Alexander_Jacildo.html">Alexander Jacildo</a> </div><div style="background: var(--surface-2); padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); font-size: 0.875rem;"> <a href="Brendan_Delongchamp.html">Brendan Delongchamp</a> </div><div style="background: var(--surface-2); padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); font-size: 0.875rem;"> <a href="Christian_Anzalone.html">Christian Anzalone</a> </div><div style="background: var(--surface-2); padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); font-size: 0.875rem;"> <a href="Colette_Rigollet.html">Colette Rigollet</a> </div><div style="background: var(--surface-2); padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); font-size: 0.875rem;"> <a href="DECLAN_OMAHONY.html">DECLAN O&#39;MAHONY</a> </div><div style="background: var(--surface-2); padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); font-size: 0.875rem;"> <a href="David_Bennett.html">David Bennett</a> </div><div style="background: var(--surface-2); padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); font-size: 0.875rem;"> <a href="Ethan_Lin.html">Ethan Lin</a> </div><div style="background: var(--surface-2); padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); font-size: 0.875rem;"> <a href="Finley_Brother.html">Finley Brother</a> </div><div style="background: var(--surface-2); padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); font-size: 0.875rem;"> <a href="Matthew_Herlant.html">Matthew Herlant</a> </div><div style="background: var(--surface-2); padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); font-size: 0.875rem;"> <a href="Neil_Canniff.html">Neil Canniff</a> </div><div style="background: var(--surface-2); padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); font-size: 0.875rem;"> <a href="Owen_Goettel.html">Owen Goettel</a> </div><div style="background: var(--surface-2); padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); font-size: 0.875rem;"> <a href="Patrick_Delongchamp.html">Patrick Delongchamp</a> </div><div style="background: var(--surface-2); padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); font-size: 0.875rem;"> <a href="Silas_Sinks.html">Silas Sinks</a> </div><div style="background: var(--surface-2); padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); font-size: 0.875rem;"> <a href="Thomas_Flynn.html">Thomas Flynn</a> </div> </div> </div><div class="surface" style="padding: var(--space-5); margin-bottom: var(--space-4);"> <div style="padding: var(--space-3); border-radius: var(--radius-md); margin-bottom: var(--space-3); background: var(--surface-2); border-left: 4px solid var(--age-peewee);"> <strong>
+Team #2: PeeWee A (3) </strong> <br> <small class="muted">
+Season: 2025/2026 · Team ID: 114936 ·  <a href="../teams/114936_2025_2026.html">Open team page</a> </small> </div> <p style="margin-bottom: var(--space-2);"> <strong>Teammates (14):</strong> </p> <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); gap: var(--space-2);"> <div style="background: var(--surface-2); padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); font-size: 0.875rem;"> <a href="Adam_Roussel.html">Adam Roussel</a> </div><div style="background: var(--surface-2); padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); font-size: 0.875rem;"> <a href="Alexander_Jacildo.html">Alexander Jacildo</a> </div><div style="background: var(--surface-2); padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); font-size: 0.875rem;"> <a href="Brendan_Delongchamp.html">Brendan Delongchamp</a> </div><div style="background: var(--surface-2); padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); font-size: 0.875rem;"> <a href="Christian_Anzalone.html">Christian Anzalone</a> </div><div style="background: var(--surface-2); padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); font-size: 0.875rem;"> <a href="DECLAN_OMAHONY.html">DECLAN O&#39;MAHONY</a> </div><div style="background: var(--surface-2); padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); font-size: 0.875rem;"> <a href="David_Bennett.html">David Bennett</a> </div><div style="background: var(--surface-2); padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); font-size: 0.875rem;"> <a href="Gabriel_Fink.html">Gabriel Fink</a> </div><div style="background: var(--surface-2); padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); font-size: 0.875rem;"> <a href="George_Ahmad.html">George Ahmad</a> </div><div style="background: var(--surface-2); padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); font-size: 0.875rem;"> <a href="Nien_Chow.html">Nien Chow</a> </div><div style="background: var(--surface-2); padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); font-size: 0.875rem;"> <a href="Peregrin_Kissler.html">Peregrin Kissler</a> </div><div style="background: var(--surface-2); padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); font-size: 0.875rem;"> <a href="Philip_Fernekees.html">Philip Fernekees</a> </div><div style="background: var(--surface-2); padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); font-size: 0.875rem;"> <a href="Rivaan_Ravindran.html">Rivaan Ravindran</a> </div><div style="background: var(--surface-2); padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); font-size: 0.875rem;"> <a href="Theodore_Hurley.html">Theodore Hurley</a> </div><div style="background: var(--surface-2); padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); font-size: 0.875rem;"> <a href="Yuming_Liu.html">Yuming Liu</a> </div> </div> </div><div class="surface" style="padding: var(--space-5); margin-bottom: var(--space-4);"> <div style="padding: var(--space-3); border-radius: var(--radius-md); margin-bottom: var(--space-3); background: var(--surface-2); border-left: 4px solid var(--age-peewee);"> <strong>
+Team #3: PeeWee AA (2) </strong> <br> <small class="muted">
+Season: 2026/2027 · Team ID: 226131 ·  <a href="../teams/226131_2026_2027.html">Open team page</a> </small> </div> <p style="margin-bottom: var(--space-2);"> <strong>Teammates (15):</strong> </p> <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); gap: var(--space-2);"> <div style="background: var(--surface-2); padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); font-size: 0.875rem;"> <a href="Alexander_Jacildo.html">Alexander Jacildo</a> </div><div style="background: var(--surface-2); padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); font-size: 0.875rem;"> <a href="Anthony_Degnan.html">Anthony Degnan</a> </div><div style="background: var(--surface-2); padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); font-size: 0.875rem;"> <a href="Brendan_Delongchamp.html">Brendan Delongchamp</a> </div><div style="background: var(--surface-2); padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); font-size: 0.875rem;"> <a href="Christian_Anzalone.html">Christian Anzalone</a> </div><div style="background: var(--surface-2); padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); font-size: 0.875rem;"> <a href="Colin_Wenz.html">Colin Wenz</a> </div><div style="background: var(--surface-2); padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); font-size: 0.875rem;"> <a href="David_Bennett.html">David Bennett</a> </div><div style="background: var(--surface-2); padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); font-size: 0.875rem;"> <a href="Domitille_Moyrand.html">Domitille Moyrand</a> </div><div style="background: var(--surface-2); padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); font-size: 0.875rem;"> <a href="Ethan_Lin.html">Ethan Lin</a> </div><div style="background: var(--surface-2); padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); font-size: 0.875rem;"> <a href="Matthew_Herlant.html">Matthew Herlant</a> </div><div style="background: var(--surface-2); padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); font-size: 0.875rem;"> <a href="Neil_Canniff.html">Neil Canniff</a> </div><div style="background: var(--surface-2); padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); font-size: 0.875rem;"> <a href="Owen_Goettel.html">Owen Goettel</a> </div><div style="background: var(--surface-2); padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); font-size: 0.875rem;"> <a href="Patrick_Delongchamp.html">Patrick Delongchamp</a> </div><div style="background: var(--surface-2); padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); font-size: 0.875rem;"> <a href="Silas_Sinks.html">Silas Sinks</a> </div><div style="background: var(--surface-2); padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); font-size: 0.875rem;"> <a href="Thomas_Flynn.html">Thomas Flynn</a> </div><div style="background: var(--surface-2); padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); font-size: 0.875rem;"> <a href="Timothee_Chaulet.html">Timothee Chaulet</a> </div> </div> </div> </div>  </body></html>

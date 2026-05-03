@@ -1,0 +1,85 @@
+---
+import { hrefPlayer, hrefTeam } from '../lib/paths';
+import type { LinemateAgg } from '../types/rosters';
+
+interface Props {
+	linemates: LinemateAgg[];
+	tableId?: string;
+}
+
+const { linemates, tableId = 'played-with' } = Astro.props;
+const from = 'players' as const;
+---
+
+<section class="surface" style="padding: var(--space-5); margin-bottom: var(--space-6);">
+	<h3 style="margin-bottom: var(--space-3);">Played with before</h3>
+	<p class="muted" style="margin-bottom: var(--space-4);">
+		Every teammate from any Arlington roster in this dataset, with seasons and teams you shared.
+	</p>
+	<label class="muted" for={`${tableId}-filter`} style="display: block; margin-bottom: var(--space-2); font-size: 0.875rem;">
+		Filter by name
+	</label>
+	<input
+		id={`${tableId}-filter`}
+		type="search"
+		placeholder="Type a name…"
+		data-played-with-filter={tableId}
+		style="width: 100%; max-width: 20rem; padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); border: 1px solid var(--border); margin-bottom: var(--space-4); font: inherit; background: var(--surface); color: var(--text);"
+	/>
+
+	<div style="overflow-x: auto;">
+		<table
+			id={tableId}
+			style="width: 100%; border-collapse: collapse; font-size: 0.9rem;"
+			data-played-with-table={tableId}
+		>
+			<thead>
+				<tr style="text-align: left; border-bottom: 2px solid var(--border);">
+					<th style="padding: var(--space-2);">Teammate</th>
+					<th style="padding: var(--space-2);">Seasons together</th>
+					<th style="padding: var(--space-2);">Teams</th>
+				</tr>
+			</thead>
+			<tbody>
+				{
+					linemates.map((l) => (
+						<tr data-row-search={l.name.toLowerCase()} style="border-bottom: 1px solid var(--border);">
+							<td style="padding: var(--space-2); vertical-align: top;">
+								<a href={hrefPlayer(from, l.slug)}>{l.name}</a>
+							</td>
+							<td style="padding: var(--space-2); vertical-align: top;">{l.seasonsTogether}</td>
+							<td style="padding: var(--space-2); vertical-align: top;">
+								{l.teams.map((tm, i) => (
+									<span>
+										{i > 0 ? <span class="muted"> · </span> : null}
+										<a href={hrefTeam(from, tm.slug)} class="muted" style="white-space: nowrap;">
+											{tm.name} ({tm.season})
+										</a>
+									</span>
+								))}
+							</td>
+						</tr>
+					))
+				}
+			</tbody>
+		</table>
+	</div>
+</section>
+
+<script define:vars={{ tableId }}>
+	(function () {
+		var input = document.querySelector('[data-played-with-filter="' + tableId + '"]');
+		var table = document.querySelector('[data-played-with-table="' + tableId + '"]');
+		if (!input || !table) return;
+		var rows = table.querySelectorAll('tbody tr[data-row-search]');
+		function filter() {
+			var q = input.value.trim().toLowerCase();
+			for (var i = 0; i < rows.length; i++) {
+				var row = rows[i];
+				var hay = row.getAttribute('data-row-search') || '';
+				row.style.display = !q || hay.indexOf(q) !== -1 ? '' : 'none';
+			}
+		}
+		input.addEventListener('input', filter);
+	})();
+</script>

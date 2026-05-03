@@ -1,0 +1,55 @@
+---
+import Layout from '../../components/Layout.astro';
+import StatStrip from '../../components/StatStrip.astro';
+import RosterGrid from '../../components/RosterGrid.astro';
+import CrossTeamConnections from '../../components/CrossTeamConnections.astro';
+import { hrefIndex } from '../../lib/paths';
+import {
+	getAllPlayers,
+	getAllTeams,
+	getCrossTeamConnections,
+	getTeamBySlug,
+	isReturningForTeam,
+} from '../../lib/data';
+
+export function getStaticPaths() {
+	return getAllTeams().map((t) => ({ params: { slug: t.slug } }));
+}
+
+const slug = Astro.params.slug!;
+const team = getTeamBySlug(slug);
+if (!team) throw new Error(`Unknown team slug: ${slug}`);
+
+const slugToName = Object.fromEntries(getAllPlayers().map((p) => [p.slug, p.name]));
+const returningBySlug: Record<string, boolean> = {};
+for (const ps of team.playerSlugs) {
+	returningBySlug[ps] = isReturningForTeam(team, ps);
+}
+const cross = getCrossTeamConnections(team, 3);
+const ctx = 'teams' as const;
+
+const stats = [
+	{ label: 'Team ID', value: team.id },
+	{ label: 'Season', value: team.season },
+	{ label: 'Players', value: team.playerSlugs.length },
+];
+---
+
+<Layout title={`${team.name} (${team.season}) — Arlington Hockey Club`} pathContext="teams">
+	<div class="container">
+		<div class="surface" style="padding: var(--space-6); margin-bottom: var(--space-6);">
+			<a href={hrefIndex(ctx)} class="btn" style="margin-bottom: var(--space-4);">← Directory</a>
+			<h1 style="margin-bottom: var(--space-2);">{team.name}</h1>
+			<p class="muted" style="margin: 0;">{team.season}</p>
+		</div>
+
+		<StatStrip stats={stats} />
+
+		<section class="surface" style="padding: var(--space-5); margin-bottom: var(--space-6);">
+			<h3 style="margin-bottom: var(--space-4);">Roster</h3>
+			<RosterGrid team={team} returningBySlug={returningBySlug} slugToName={slugToName} />
+		</section>
+
+		<CrossTeamConnections hits={cross} rosterSize={team.playerSlugs.length} />
+	</div>
+</Layout>

@@ -1,0 +1,33 @@
+---
+import { hrefPlayer } from '../lib/paths';
+import type { LinemateAgg } from '../types/rosters';
+
+interface Props {
+	linemates: LinemateAgg[];
+}
+
+const { linemates } = Astro.props;
+const from = 'players' as const;
+const top = linemates.slice(0, 5);
+---
+
+{
+	top.length > 0 && (
+		<section class="surface" style="padding: var(--space-5); margin-bottom: var(--space-6);">
+			<h3 style="margin-bottom: var(--space-3);">Most seasons together</h3>
+			<ol style="margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: var(--space-2);">
+				{top.map((l) => (
+					<li>
+						<a href={hrefPlayer(from, l.slug)} style="font-weight: 600;">
+							{l.name}
+						</a>
+						<span class="muted">
+							{' '}
+							— {l.seasonsTogether} season{l.seasonsTogether === 1 ? '' : 's'}
+						</span>
+					</li>
+				))}
+			</ol>
+		</section>
+	)
+}

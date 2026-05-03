@@ -1,0 +1,33 @@
+---
+import { hrefIndex } from '../lib/paths';
+import type { PageContext } from '../lib/paths';
+import ThemeToggle from './ThemeToggle.astro';
+
+interface Props {
+	pathContext: PageContext;
+}
+
+const { pathContext } = Astro.props;
+const home = hrefIndex(pathContext);
+---
+
+<header
+	style="background: linear-gradient(135deg, var(--accent-strong) 0%, var(--accent) 100%); color: var(--accent-fg); padding: var(--space-4) 0; margin-bottom: 0;"
+>
+	<div class="container" style="padding-block: 0;">
+		<div
+			style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4);"
+		>
+			<a
+				href={home}
+				style="color: inherit; font-weight: 700; font-size: 1.125rem; text-decoration: none;"
+			>
+				Arlington Hockey Club
+			</a>
+			<nav style="display: flex; align-items: center; gap: var(--space-3);">
+				<a href={home} style="color: inherit; opacity: 0.95; font-weight: 500;">Directory</a>
+				<ThemeToggle />
+			</nav>
+		</div>
+	</div>
+</header>

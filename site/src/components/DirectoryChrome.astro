@@ -1,0 +1,157 @@
+---
+import { hrefSearchIndex } from '../lib/paths';
+import SearchBar from './SearchBar.astro';
+
+interface Props {
+	seasons: string[];
+	ages: string[];
+}
+
+const { seasons, ages } = Astro.props;
+const searchIndexHref = hrefSearchIndex('root');
+---
+
+<div class="surface" style="padding: var(--space-5); margin-bottom: var(--space-6);">
+	<div style="display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; margin-bottom: var(--space-4);">
+		<SearchBar />
+		<label class="muted" for="hd-season" style="font-size: 0.8rem;">Season</label>
+		<select
+			id="hd-season"
+			style="padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); border: 1px solid var(--border); font: inherit; background: var(--surface); color: var(--text);"
+		>
+			<option value="">All seasons</option>
+			{seasons.map((s) => <option value={s}>{s}</option>)}
+		</select>
+		<label class="muted" for="hd-age" style="font-size: 0.8rem;">Level</label>
+		<select
+			id="hd-age"
+			style="padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); border: 1px solid var(--border); font: inherit; background: var(--surface); color: var(--text);"
+		>
+			<option value="">All levels</option>
+			{ages.map((a) => <option value={a}>{a}</option>)}
+		</select>
+	</div>
+	<div role="tablist" style="display: flex; flex-wrap: wrap; gap: var(--space-2);">
+		<button type="button" class="btn btn-primary" data-hd-tab="all" aria-pressed="true">All</button>
+		<button type="button" class="btn" data-hd-tab="players" aria-pressed="false">Players</button>
+		<button type="button" class="btn" data-hd-tab="teams" aria-pressed="false">Teams</button>
+	</div>
+</div>
+
+<script define:vars={{ searchIndexHref }}>
+	(function () {
+		var q = document.getElementById('hd-q');
+		var season = document.getElementById('hd-season');
+		var age = document.getElementById('hd-age');
+		var items = document.querySelectorAll('[data-home-item]');
+		var tabBtns = document.querySelectorAll('[data-hd-tab]');
+		var currentTab = 'all';
+		var searchIndex = [];
+		var indexLoaded = false;
+
+		fetch(searchIndexHref)
+			.then(function (r) {
+				return r.json();
+			})
+			.then(function (data) {
+				searchIndex = Array.isArray(data) ? data : [];
+				indexLoaded = true;
+				apply();
+			})
+			.catch(function () {
+				indexLoaded = true;
+			});
+
+		function norm(s) {
+			return (s || '').trim().toLowerCase();
+		}
+
+		function slugSetForQuery(qq) {
+			if (!qq || !searchIndex.length) return null;
+			var out = {};
+			for (var j = 0; j < searchIndex.length; j++) {
+				var e = searchIndex[j];
+				if (e && e.name && norm(String(e.name)).indexOf(qq) !== -1 && e.slug) {
+					out[e.slug] = true;
+				}
+			}
+			return out;
+		}
+
+		function apply() {
+			var qq = q && 'value' in q ? norm(String(q.value)) : '';
+			var ss = season && 'value' in season ? String(season.value) : '';
+			var aa = age && 'value' in age ? String(age.value) : '';
+			var slugHit = qq ? slugSetForQuery(qq) : null;
+
+			for (var i = 0; i < items.length; i++) {
+				var el = items[i];
+				var kind = el.getAttribute('data-kind') || '';
+				if (currentTab === 'players' && kind !== 'player') {
+					el.style.display = 'none';
+					continue;
+				}
+				if (currentTab === 'teams' && kind !== 'team') {
+					el.style.display = 'none';
+					continue;
+				}
+
+				if (qq) {
+					var slug = el.getAttribute('data-slug') || '';
+					var hay = norm(el.getAttribute('data-search'));
+					var bySlug = slugHit && slug && slugHit[slug];
+					var byHay = hay.indexOf(qq) !== -1;
+					if (!bySlug && !byHay) {
+						el.style.display = 'none';
+						continue;
+					}
+				}
+
+				if (ss) {
+					var ds = el.getAttribute('data-seasons') || '';
+					if (ds.split(',').indexOf(ss) === -1) {
+						el.style.display = 'none';
+						continue;
+					}
+				}
+
+				if (aa) {
+					var da = el.getAttribute('data-ages') || '';
+					if (da.split(',').indexOf(aa) === -1) {
+						el.style.display = 'none';
+						continue;
+					}
+				}
+
+				el.style.display = '';
+			}
+
+			for (var j = 0; j < tabBtns.length; j++) {
+				var b = tabBtns[j];
+				var t = b.getAttribute('data-hd-tab') || '';
+				var on = t === currentTab;
+				b.setAttribute('aria-pressed', on ? 'true' : 'false');
+				if (on) {
+					b.classList.add('btn-primary');
+				} else {
+					b.classList.remove('btn-primary');
+				}
+			}
+		}
+
+		if (q) q.addEventListener('input', apply);
+		if (season) season.addEventListener('change', apply);
+		if (age) age.addEventListener('change', apply);
+
+		for (var k = 0; k < tabBtns.length; k++) {
+			tabBtns[k].addEventListener('click', function (ev) {
+				var t = ev.currentTarget && ev.currentTarget.getAttribute('data-hd-tab');
+				if (t) currentTab = t;
+				apply();
+			});
+		}
+
+		apply();
+		document.addEventListener('astro:page-load', apply);
+	})();
+</script>

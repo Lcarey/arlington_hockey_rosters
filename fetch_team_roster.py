@@ -35,13 +35,79 @@ The function requires the third‑party libraries ``requests``, ``bs4`` and
 from __future__ import annotations
 
 import datetime as _dt
+import sys
 from typing import List, Optional
 
 import pandas as pd  # type: ignore
 import requests
 from bs4 import BeautifulSoup
 
-__all__ = ["fetch_team_roster"]
+__all__ = ["fetch_team_roster", "parse_roster_html"]
+
+
+def parse_roster_html(html: str, team_id: int) -> pd.DataFrame:
+    """Parse roster HTML (live or Wayback) into the same schema as :func:`fetch_team_roster`."""
+    soup = BeautifulSoup(html, "html.parser")
+
+    header = soup.find("div", class_="team_header")
+    season = None
+    team_name = None
+    if header:
+        span = header.find("span", class_="label label-org")
+        if span:
+            season = span.get_text(strip=True)
+        h1 = header.find("h1")
+        if h1:
+            team_name = h1.get_text(strip=True)
+
+    players: List[str] = []
+    for participant in soup.select("div.participant.roster"):
+        first_name = None
+        last_name = None
+
+        first = participant.find("h3")
+        if first:
+            first_name = first.get_text(strip=True)
+
+        h2_elements = participant.find_all("h2")
+        for h2 in h2_elements:
+            text = h2.get_text(strip=True)
+            if text and not text.isdigit() and text != "#" and len(text) > 1:
+                last_name = text
+                break
+
+        if not last_name:
+            for element in participant.find_all(["span", "div", "p"]):
+                text = element.get_text(strip=True)
+                if (
+                    text
+                    and not text.isdigit()
+                    and text != "#"
+                    and len(text) > 1
+                    and text != first_name
+                    and not text.startswith("#")
+                ):
+                    if any(c.isalpha() for c in text) and len(text) <= 30:
+                        last_name = text
+                        break
+
+        if first_name and last_name and last_name != "#":
+            players.append(f"{first_name} {last_name}")
+        elif first_name and not last_name:
+            print(
+                f"Warning: Could not find last name for first name '{first_name}' in team {team_id}",
+                file=sys.stderr,
+            )
+
+    fetched_at = _dt.datetime.utcnow().isoformat()
+    data = {
+        "team_id": [team_id] * len(players),
+        "season": [season] * len(players),
+        "team_name": [team_name] * len(players),
+        "player_name": players,
+        "fetched_at": [fetched_at] * len(players),
+    }
+    return pd.DataFrame(data)
 
 
 def fetch_team_roster(
@@ -98,71 +164,4 @@ def fetch_team_roster(
     resp = requests.get(url, headers=headers, timeout=timeout)
     resp.raise_for_status()
 
-    # Parse the HTML using BeautifulSoup
-    soup = BeautifulSoup(resp.text, "html.parser")
-
-    # Extract team header information
-    header = soup.find("div", class_="team_header")
-    season = None
-    team_name = None
-    if header:
-        span = header.find("span", class_="label label-org")
-        if span:
-            season = span.get_text(strip=True)
-        h1 = header.find("h1")
-        if h1:
-            team_name = h1.get_text(strip=True)
-
-    # Extract players: need to handle different HTML structures for names
-    players: List[str] = []
-    for participant in soup.select("div.participant.roster"):
-        first_name = None
-        last_name = None
-        
-        # Try to find first name in h3 tag
-        first = participant.find("h3")
-        if first:
-            first_name = first.get_text(strip=True)
-        
-        # Try to find last name - look for h2 that doesn't contain only numbers (jersey numbers)
-        h2_elements = participant.find_all("h2")
-        for h2 in h2_elements:
-            text = h2.get_text(strip=True)
-            # Skip if it's just a number (jersey number), empty, or just a symbol
-            if text and not text.isdigit() and text != "#" and len(text) > 1:
-                last_name = text
-                break
-        
-        # If we still don't have a last name, try looking in other elements
-        if not last_name:
-            # Look for any text that might be a last name in other tags
-            for element in participant.find_all(['span', 'div', 'p']):
-                text = element.get_text(strip=True)
-                # Skip empty, numeric, symbol-only, or very short text that's likely not a name
-                if (text and not text.isdigit() and text != "#" and len(text) > 1 
-                    and text != first_name and not text.startswith('#')):
-                    # Check if this could be a last name (contains letters, reasonable length)
-                    if any(c.isalpha() for c in text) and len(text) <= 30:
-                        last_name = text
-                        break
-        
-        # If we have a first name but no valid last name, skip this entry
-        # (This avoids entries like "Christopher #")
-        if first_name and last_name and last_name != "#":
-            players.append(f"{first_name} {last_name}")
-        elif first_name and not last_name:
-            # For debugging: print when we can't find a last name
-            print(f"Warning: Could not find last name for first name '{first_name}' in team {team_id}", file=__import__('sys').stderr)
-
-    # Timestamp the retrieval in UTC for reproducibility
-    fetched_at = _dt.datetime.utcnow().isoformat()
-
-    # Build DataFrame with one row per player
-    data = {
-        "team_id": [team_id] * len(players),
-        "season": [season] * len(players),
-        "team_name": [team_name] * len(players),
-        "player_name": players,
-        "fetched_at": [fetched_at] * len(players),
-    }
-    return pd.DataFrame(data)
+    return parse_roster_html(resp.text, team_id)

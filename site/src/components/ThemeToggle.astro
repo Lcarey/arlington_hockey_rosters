@@ -1,0 +1,51 @@
+<button
+	type="button"
+	class="theme-toggle btn"
+	aria-label="Toggle color theme"
+	style="border-color: rgba(255,255,255,0.35); background: rgba(255,255,255,0.15); color: inherit;"
+	data-theme-toggle
+>
+	<span class="theme-toggle__icon" data-icon-light aria-hidden="true">☀</span>
+	<span class="theme-toggle__icon" data-icon-dark aria-hidden="true" hidden>☽</span>
+	<span data-theme-label style="font-size: 0.8rem;">Theme</span>
+</button>
+
+<script>
+	const KEY = 'ahc-theme';
+
+	function prefersDark(): boolean {
+		return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+	}
+
+	function effectiveTheme(): 'light' | 'dark' {
+		const stored = localStorage.getItem(KEY);
+		if (stored === 'light' || stored === 'dark') return stored;
+		return prefersDark() ? 'dark' : 'light';
+	}
+
+	function apply(theme: 'light' | 'dark') {
+		document.documentElement.setAttribute('data-theme', theme);
+		const btn = document.querySelector('[data-theme-toggle]');
+		const light = btn?.querySelector('[data-icon-light]');
+		const dark = btn?.querySelector('[data-icon-dark]');
+		const label = btn?.querySelector('[data-theme-label]');
+		if (light && dark) {
+			light.toggleAttribute('hidden', theme === 'light');
+			dark.toggleAttribute('hidden', theme === 'dark');
+		}
+		if (label) label.textContent = theme === 'dark' ? 'Light mode' : 'Dark mode';
+	}
+
+	function init() {
+		apply(effectiveTheme());
+		document.querySelector('[data-theme-toggle]')?.addEventListener('click', () => {
+			const cur = document.documentElement.getAttribute('data-theme');
+			const next = cur === 'dark' ? 'light' : 'dark';
+			localStorage.setItem(KEY, next);
+			apply(next);
+		});
+	}
+
+	init();
+	document.addEventListener('astro:page-load', init);
+</script>

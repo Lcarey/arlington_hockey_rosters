@@ -1,0 +1,28 @@
+---
+import { stringHue } from '../lib/hashHue';
+
+interface Props {
+	name: string;
+	size?: 'sm' | 'md' | 'lg';
+}
+
+const { name, size = 'md' } = Astro.props;
+const parts = name.trim().split(/\s+/).filter(Boolean);
+const initials =
+	parts.length >= 2
+		? (parts[0]![0]! + parts[parts.length - 1]![0]!).toUpperCase()
+		: (parts[0]?.slice(0, 2) ?? '?').toUpperCase();
+const hue = stringHue(name);
+const dim =
+	size === 'lg' ? '4rem' : size === 'sm' ? '2.25rem' : '3rem';
+const font =
+	size === 'lg' ? '1.35rem' : size === 'sm' ? '0.75rem' : '1rem';
+---
+
+<div
+	class="avatar"
+	style={`width: ${dim}; height: ${dim}; font-size: ${font}; background: hsl(${hue} 55% 42%); color: #fff; border-radius: var(--radius-md); display: inline-flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0; box-shadow: var(--shadow);`}
+	aria-hidden="true"
+>
+	{initials}
+</div>

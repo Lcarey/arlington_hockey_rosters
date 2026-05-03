@@ -1,0 +1,18 @@
+---
+interface Props {
+	show: boolean;
+}
+
+const { show } = Astro.props;
+---
+
+{
+	show && (
+		<span
+			style="display: inline-block; margin-left: var(--space-2); padding: 2px 8px; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; border-radius: 999px; background: var(--warning-bg); border: 1px solid var(--warning-border); color: var(--text);"
+			title="Also played on a team with this name in an earlier season"
+		>
+			Returning
+		</span>
+	)
+}

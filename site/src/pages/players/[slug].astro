@@ -1,0 +1,95 @@
+---
+import Layout from '../../components/Layout.astro';
+import Avatar from '../../components/Avatar.astro';
+import StatStrip from '../../components/StatStrip.astro';
+import CareerTimeline from '../../components/CareerTimeline.astro';
+import TopLinemates from '../../components/TopLinemates.astro';
+import PlayedWithTable from '../../components/PlayedWithTable.astro';
+import { ageLevelColorVar } from '../../lib/ageLevelStyle';
+import { hrefIndex, hrefPlayer, hrefTeam } from '../../lib/paths';
+import {
+	getAllPlayers,
+	getLinematesForPlayer,
+	getLongestTeammateStreak,
+	getPlayerBySlug,
+	getPlayerCareerTeams,
+	getTopLinemates,
+} from '../../lib/data';
+
+export function getStaticPaths() {
+	return getAllPlayers().map((p) => ({ params: { slug: p.slug } }));
+}
+
+const slug = Astro.params.slug!;
+const player = getPlayerBySlug(slug);
+if (!player) throw new Error(`Unknown player slug: ${slug}`);
+
+const career = getPlayerCareerTeams(slug);
+const linemates = getLinematesForPlayer(slug);
+const topLinemates = getTopLinemates(slug, 5);
+const streak = getLongestTeammateStreak(slug);
+const uniqueSeasons = new Set(career.map((c) => c.season)).size;
+const slugToName = Object.fromEntries(getAllPlayers().map((p) => [p.slug, p.name]));
+const ctx = 'players' as const;
+
+const stats = [
+	{ label: 'Seasons', value: uniqueSeasons },
+	{ label: 'Teams', value: career.length },
+	{ label: 'Unique teammates', value: linemates.length },
+	{ label: 'Longest streak w/ one teammate', value: streak },
+];
+---
+
+<Layout title={`${player.name} — Arlington Hockey Club`} pathContext="players">
+	<div class="container">
+		<div class="surface" style="padding: var(--space-6); margin-bottom: var(--space-6);">
+			<a href={hrefIndex(ctx)} class="btn" style="margin-bottom: var(--space-4);">← Directory</a>
+			<div style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-5);">
+				<Avatar name={player.name} size="lg" />
+				<div>
+					<h1 style="margin-bottom: var(--space-2);">{player.name}</h1>
+					<p class="muted" style="margin: 0;">Player profile & career teammates</p>
+				</div>
+			</div>
+		</div>
+
+		<StatStrip stats={stats} />
+		<CareerTimeline teams={career} />
+		<TopLinemates linemates={linemates} />
+		<PlayedWithTable linemates={linemates} tableId="pw-main" />
+
+		<h3 style="margin-bottom: var(--space-4);">By team</h3>
+		{
+			career.map((t, i) => (
+				<div class="surface" style="padding: var(--space-5); margin-bottom: var(--space-4);">
+					<div
+						style={`padding: var(--space-3); border-radius: var(--radius-md); margin-bottom: var(--space-3); background: var(--surface-2); border-left: 4px solid ${ageLevelColorVar(t.ageLevel)};`}
+					>
+						<strong>
+							Team #{i + 1}: {t.teamName}
+						</strong>
+						<br />
+						<small class="muted">
+							Season: {t.season} · Team ID: {t.teamId} ·{' '}
+							<a href={hrefTeam(ctx, t.teamSlug)}>Open team page</a>
+						</small>
+					</div>
+					<p style="margin-bottom: var(--space-2);">
+						<strong>Teammates ({t.teammateSlugs.length}):</strong>
+					</p>
+					<div
+						style="display: grid; grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); gap: var(--space-2);"
+					>
+						{t.teammateSlugs.map((ts) => (
+							<div
+								style="background: var(--surface-2); padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); font-size: 0.875rem;"
+							>
+								<a href={hrefPlayer(ctx, ts)}>{slugToName[ts] ?? ts}</a>
+							</div>
+						))}
+					</div>
+				</div>
+			))
+		}
+	</div>
+</Layout>

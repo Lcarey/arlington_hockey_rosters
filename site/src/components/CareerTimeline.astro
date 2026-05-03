@@ -1,0 +1,36 @@
+---
+import { ageLevelColorVar } from '../lib/ageLevelStyle';
+import { hrefTeam } from '../lib/paths';
+import type { PlayerCareerTeam } from '../types/rosters';
+
+interface Props {
+	teams: PlayerCareerTeam[];
+}
+
+const { teams } = Astro.props;
+const from = 'players' as const;
+---
+
+<section class="surface" style="padding: var(--space-5); margin-bottom: var(--space-6);">
+	<h3 style="margin-bottom: var(--space-4);">Career timeline</h3>
+	<div
+		style="display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: stretch;"
+		role="list"
+	>
+		{
+			teams.map((t) => (
+				<a
+					role="listitem"
+					href={hrefTeam(from, t.teamSlug)}
+					style={`display: inline-flex; flex-direction: column; gap: 2px; padding: var(--space-3) var(--space-4); border-radius: var(--radius-md); border: 1px solid var(--border); background: var(--surface-2); text-decoration: none; color: var(--text); min-width: 8rem; border-left: 4px solid ${ageLevelColorVar(t.ageLevel)};`}
+				>
+					<span class="muted" style="font-size: 0.75rem;">
+						{t.season}
+						{t.ageLevel ? ` · ${t.ageLevel}` : ''}
+					</span>
+					<span style="font-weight: 600;">{t.teamName}</span>
+				</a>
+			))
+		}
+	</div>
+</section>

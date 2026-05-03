@@ -1,0 +1,157 @@
+---
+import Layout from '../components/Layout.astro';
+import DirectoryChrome from '../components/DirectoryChrome.astro';
+import {
+	getAllPlayers,
+	getAllTeams,
+	getPlayerCareerTeams,
+} from '../lib/data';
+import { hrefPlayer, hrefTeam } from '../lib/paths';
+import { compareSeasons } from '../lib/season';
+
+const players = getAllPlayers();
+const teams = getAllTeams();
+const FEATURED_SEASON = '2026/2027';
+const featuredTeams = teams.filter((t) => t.season === FEATURED_SEASON);
+
+const seasons = [...new Set(teams.map((t) => t.season))].sort(compareSeasons);
+const ages = [
+	...new Set(teams.map((t) => t.ageLevel).filter((a): a is string => Boolean(a))),
+].sort();
+
+const ctx = 'root' as const;
+
+const playerMeta = new Map<
+	string,
+	{ seasons: string; ages: string; search: string }
+>();
+for (const p of players) {
+	const career = getPlayerCareerTeams(p.slug);
+	const sset = [...new Set(career.map((c) => c.season))];
+	const aset = [...new Set(career.map((c) => c.ageLevel).filter(Boolean))] as string[];
+	playerMeta.set(p.slug, {
+		seasons: sset.join(','),
+		ages: aset.join(','),
+		search: p.name.toLowerCase(),
+	});
+}
+---
+
+<Layout title="Arlington Hockey Club — Player & Team Directory">
+	<div class="container">
+		<div
+			class="surface"
+			style="padding: var(--space-8); margin-bottom: var(--space-6); text-align: center; background: linear-gradient(180deg, var(--surface) 0%, var(--surface-2) 100%);"
+		>
+			<h1 style="margin-bottom: var(--space-2);">Arlington Hockey Club</h1>
+			<p class="muted" style="margin: 0 0 var(--space-4); font-size: 1.05rem;">
+				Player & team directory
+			</p>
+			<div
+				style="display: inline-flex; gap: var(--space-6); flex-wrap: wrap; justify-content: center; padding: var(--space-4) var(--space-6); border-radius: var(--radius-md); background: var(--warning-bg); border: 1px solid var(--warning-border);"
+			>
+				<strong>Players: {players.length}</strong>
+				<strong>Teams: {teams.length}</strong>
+			</div>
+		</div>
+
+		{
+			featuredTeams.length > 0 && (
+				<section class="surface" style="padding: var(--space-5); margin-bottom: var(--space-6);">
+					<h2 style="margin-bottom: var(--space-2); color: var(--text);">Featured — {FEATURED_SEASON}</h2>
+					<p class="muted" style="margin-bottom: var(--space-4);">
+						Teams from the latest season in this dataset.
+					</p>
+					<div
+						style="display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: var(--space-3);"
+					>
+						{featuredTeams.map((t) => (
+							<a
+								href={hrefTeam(ctx, t.slug)}
+								class="surface"
+								style="padding: var(--space-4); text-decoration: none; color: var(--text); border: 1px solid var(--border); display: block;"
+							>
+								<div style="font-weight: 700;">{t.name}</div>
+								<div class="muted" style="font-size: 0.875rem;">
+									{t.season}
+									{t.ageLevel ? ` · ${t.ageLevel}` : ''}
+								</div>
+							</a>
+						))}
+					</div>
+				</section>
+			)
+		}
+
+		<DirectoryChrome seasons={seasons} ages={ages} />
+
+		<section style="margin-bottom: var(--space-8);">
+			<h2 style="margin-bottom: var(--space-4);">Players</h2>
+			<p class="muted" style="margin-bottom: var(--space-4);">Click a name for career history and teammates.</p>
+			<div
+				style="display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: var(--space-2);"
+			>
+				{
+					players.map((p) => {
+						const m = playerMeta.get(p.slug)!;
+						return (
+							<div
+								data-home-item
+								data-kind="player"
+								data-slug={p.slug}
+								data-search={m.search}
+								data-seasons={m.seasons}
+								data-ages={m.ages}
+							>
+								<a
+									href={hrefPlayer(ctx, p.slug)}
+									class="surface"
+									style="display: block; padding: var(--space-3); font-weight: 500; text-decoration: none; color: var(--text);"
+								>
+									{p.name}
+								</a>
+							</div>
+						);
+					})
+				}
+			</div>
+		</section>
+
+		<section>
+			<h2 style="margin-bottom: var(--space-4);">Teams</h2>
+			<p class="muted" style="margin-bottom: var(--space-4);">Open a roster for a season.</p>
+			<div
+				style="display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: var(--space-3);"
+			>
+				{
+					teams.map((t) => {
+						const search = `${t.name} ${t.season}`.toLowerCase();
+						const age = t.ageLevel || '';
+						return (
+							<div
+								data-home-item
+								data-kind="team"
+								data-slug={t.slug}
+								data-search={search}
+								data-seasons={t.season}
+								data-ages={age}
+							>
+								<a
+									href={hrefTeam(ctx, t.slug)}
+									class="surface"
+									style="display: block; padding: var(--space-4); text-decoration: none; color: var(--text); border: 1px solid var(--border);"
+								>
+									<div style="font-weight: 700;">{t.name}</div>
+									<div class="muted" style="font-size: 0.875rem;">
+										{t.season}
+										{age ? ` · ${age}` : ''}
+									</div>
+								</a>
+							</div>
+						);
+					})
+				}
+			</div>
+		</section>
+	</div>
+</Layout>

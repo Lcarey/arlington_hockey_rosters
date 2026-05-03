@@ -1,0 +1,48 @@
+---
+import '../styles/global.css';
+import { hrefFavicon } from '../lib/paths';
+import type { PageContext } from '../lib/paths';
+import SiteHeader from './SiteHeader.astro';
+
+interface Props {
+	title: string;
+	description?: string;
+	/** Where this page is built (for relative links; default root). */
+	pathContext?: PageContext;
+}
+
+const {
+	title,
+	description = 'Arlington Hockey Club rosters and player directory',
+	pathContext = 'root',
+} = Astro.props;
+const faviconHref = hrefFavicon(pathContext);
+const themeScript = `
+try {
+  var t = localStorage.getItem('ahc-theme');
+  if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+} catch (e) {}
+`;
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<meta name="description" content={description} />
+		<link rel="icon" type="image/svg+xml" href={faviconHref} />
+		<title>{title}</title>
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+			rel="stylesheet"
+		/>
+		<script is:inline set:html={themeScript} />
+	</head>
+	<body>
+		<SiteHeader pathContext={pathContext} />
+		<slot />
+	</body>
+</html>
