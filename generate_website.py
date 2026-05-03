@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import glob
 import os
+import re
 import pandas as pd
 from pathlib import Path
 from typing import Dict, List, Set
@@ -350,12 +351,24 @@ def generate_home_page(players: List[str], teams: List[Dict], output_dir: Path) 
 def generate_player_page(player_data: Dict, output_dir: Path) -> None:
     """Generate an individual player page."""
     player_name = player_data['player_name']
-    # Sort teams by season (assumes format 'YYYY/YYYY')
+    # Sort teams by season; keys must be one type (tuples) so e.g. 2026/2027 and Fall 2026 compare safely.
     def season_key(season):
+        if season is None or (isinstance(season, float) and pd.isna(season)):
+            return (0, "")
+        s = str(season).strip()
+        if not s:
+            return (0, "")
+        parts = s.split("/")
         try:
-            return int(season.split('/')[0])
-        except Exception:
-            return season
+            y = int(parts[0].strip())
+            return (y, s)
+        except (ValueError, IndexError):
+            pass
+        m = re.search(r"\b(19|20)\d{2}\b", s)
+        if m:
+            return (int(m.group(0)), s)
+        return (9999, s)
+
     teams = sorted(player_data['teams'], key=lambda t: season_key(t['season']))
     
     # Create safe filename
